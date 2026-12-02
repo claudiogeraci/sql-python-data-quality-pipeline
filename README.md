@@ -18,11 +18,11 @@ Built validate_bigdata4_queries.py to validate query outputs/data quality and ca
 <img width="2867" height="1080" alt="image" src="https://github.com/user-attachments/assets/39f468e8-05f8-417c-8d86-9f0cde3be8f3" />
 
 
-##Power Query (M) Transformations: 
+# Power Query (M) Transformations: 
 
 Implemented repeatable M queries to clean text/numeric types, filter target cohorts (such as 2023 Fatal/Serious pedestrians), aggregate casualty severity by road user type, and resolve duplicate field (vehicle_reference) join collisions.   
 
-##Power BI Prototype (road_casualty_dashboard.pbix): 
+# Power BI Prototype (road_casualty_dashboard.pbix): 
 
 Created an initial report layout featuring casualty share by road user type, severity counts per road user, and fatal casualty comparisons.  
 
