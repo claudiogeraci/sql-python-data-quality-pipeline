@@ -1,5 +1,5 @@
 # sql-python-data-quality-pipeline
-Built a local ETL data pipeline prototype (SQL Server -> Python -> Power Query M -> Power BI) on UK road safety data: Extract from BigData4 tables and load/validate via pyodbc and pandas, Transform by cleaning types, filtering 2023 Fatal/Serious pedestrians, and aggregating casualty severity by road user type while isolating CASUALTY_DUMMY synthetic test rows, and Load into a Power BI dashboard prototype.
+Built a local ETL data pipeline prototype (SQL Server -> Python -> Power Query -> Power BI) on UK road safety data: Extract from BigData4 tables and load/validate via pyodbc and pandas, Transform by cleaning types, filtering 2023 Fatal/Serious pedestrians, and aggregating casualty severity by road user type while isolating CASUALTY_DUMMY synthetic test rows, and Load into a Power BI dashboard prototype.
 
 # UK Road Safety Data Quality & BI Pipeline
 
