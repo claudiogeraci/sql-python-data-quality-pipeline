@@ -1,0 +1,30 @@
+let
+    SourceDummy = Sql.Database("LAPTOP-G5JUQV83", "BigData4", [Query="SELECT * FROM dbo.CASUALTY_DUMMY"]),
+
+    CleanFields = Table.TransformColumns(
+        SourceDummy,
+        {
+            {"casualty_type", each Text.Trim(Text.From(_)), type text},
+            {"casualty_severity", each Text.Trim(Text.From(_)), type text}
+        }
+    ),
+
+    FilteredType = Table.SelectRows(
+        CleanFields,
+        each [casualty_type] <> null and [casualty_type] <> ""
+    ),
+
+    GroupedSummary = Table.Group(
+        FilteredType,
+        {"casualty_type"},
+        {
+            {"Fatal_Count", each List.Count(List.Select([casualty_severity], each Text.Lower(_) = "fatal")), Int64.Type},
+            {"Serious_Count", each List.Count(List.Select([casualty_severity], each Text.Lower(_) = "serious")), Int64.Type},
+            {"Slight_Count", each List.Count(List.Select([casualty_severity], each Text.Lower(_) = "slight")), Int64.Type},
+            {"Total_Casualties", each Table.RowCount(_), Int64.Type}
+        }
+    ),
+
+    SortedSummary = Table.Sort(GroupedSummary, {{"Total_Casualties", Order.Descending}})
+in
+    SortedSummary

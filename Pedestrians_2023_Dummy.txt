@@ -1,0 +1,52 @@
+let
+    SourceDummy = Sql.Database("LAPTOP-G5JUQV83", "BigData4", [Query="SELECT * FROM dbo.CASUALTY_DUMMY"]),
+
+    CleanText = Table.TransformColumns(
+        SourceDummy,
+        {
+            {"collision_index", each Text.Trim(Text.From(_)), type text},
+            {"casualty_class", each Text.Trim(Text.From(_)), type text},
+            {"casualty_type", each Text.Trim(Text.From(_)), type text},
+            {"casualty_severity", each Text.Trim(Text.From(_)), type text}
+        }
+    ),
+
+    TypedColumns = Table.TransformColumnTypes(
+        CleanText,
+        {
+            {"vehicle_reference", Int64.Type},
+            {"casualty_reference", Int64.Type},
+            {"collision_year", Int64.Type},
+            {"age_of_casualty", Int64.Type},
+            {"casualty_imd_decile", Int64.Type},
+            {"is_synthetic", Int64.Type}
+        }
+    ),
+
+    FilteredPedestrians2023 = Table.SelectRows(
+        TypedColumns,
+        each [collision_year] = 2023
+            and ([casualty_severity] = "Fatal" or [casualty_severity] = "Serious")
+            and ([casualty_class] = "Pedestrian" or [casualty_type] = "Pedestrian")
+            and [age_of_casualty] <> null
+            and [age_of_casualty] >= 0
+            and [age_of_casualty] <= 120
+    ),
+
+    SelectColumns = Table.SelectColumns(
+        FilteredPedestrians2023,
+        {
+            "collision_index",
+            "collision_year",
+            "vehicle_reference",
+            "casualty_reference",
+            "casualty_severity",
+            "casualty_class",
+            "casualty_type",
+            "age_of_casualty",
+            "casualty_imd_decile",
+            "is_synthetic"
+        }
+    )
+in
+    SelectColumns
