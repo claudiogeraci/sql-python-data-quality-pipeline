@@ -1,6 +1,5 @@
 # sql-python-data-quality-pipeline
-End to end local data engineering and BI prototype pipeline built with SQL Server, Python (Pandas/PyODBC), Power Query (M), and Power BI. It demonstrates automated data quality validation against relational UK road safety tables, isolated synthetic data generation (CASUALTY_DUMMY) for visual testing, and structured Power BI reporting.
-
+Built a local ETL data pipeline prototype (SQL Server -> Python -> Power Query M -> Power BI) on UK road safety data: Extract from BigData4 tables and load/validate via pyodbc and pandas, Transform by cleaning types, filtering 2023 Fatal/Serious pedestrians, and aggregating casualty severity by road user type while isolating CASUALTY_DUMMY synthetic test rows, and Load into a Power BI dashboard prototype.
 
 # UK Road Safety Data Quality & BI Pipeline
 
